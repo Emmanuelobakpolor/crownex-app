@@ -9,6 +9,7 @@ import '../../services/card_service.dart';
 import '../../services/user_session.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/auth_widgets.dart';
+import 'card_details_sheet.dart';
 import 'virtual_card_controller.dart';
 import 'virtual_card_widgets.dart';
 
@@ -615,8 +616,8 @@ class _CardDashboardState extends State<CardDashboard> {
                       const SizedBox(width: 10),
                       _ActionChip(
                         icon: Icons.more_horiz_rounded,
-                        label: 'More',
-                        onTap: () {},
+                        label: 'Details',
+                        onTap: () => showCardDetailsSheet(context),
                       ),
                     ],
                   ),

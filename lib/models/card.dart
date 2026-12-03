@@ -3,6 +3,24 @@
 
 DateTime _parseDate(dynamic v) => DateTime.tryParse(v as String? ?? '') ?? DateTime.now();
 
+/// Full card details from POST /api/cards/details/. Deliberately has no
+/// toString/toJson so it cannot be logged or persisted by accident.
+class CardSecureDetails {
+  const CardSecureDetails({
+    required this.cardNumber,
+    required this.cvv,
+    required this.expiryMonth,
+    required this.expiryYear,
+    required this.name,
+  });
+
+  final String cardNumber;
+  final String cvv;
+  final String expiryMonth;
+  final String expiryYear;
+  final String name;
+}
+
 class VirtualCard {
   const VirtualCard({
     required this.status,

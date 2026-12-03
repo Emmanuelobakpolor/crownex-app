@@ -11,13 +11,40 @@ class CardService {
 
   /// POST /cards/request/ — KYC- and PIN-gated. Async: card comes back
   /// pending, poll [getStatus] for the final state.
-  Future<VirtualCard> requestCard({required String pin, String address = ''}) async {
+  Future<VirtualCard> requestCard({
+    required String pin,
+    String address = '',
+    required Map<String, String> kycProfile,
+  }) async {
     final data = await _client.post(
       '/cards/request/',
-      body: {'pin': pin, if (address.isNotEmpty) 'address': address},
+      body: {'pin': pin, if (address.isNotEmpty) 'address': address, ...kycProfile},
       auth: true,
     );
     return VirtualCard.fromJson(data);
+  }
+
+  /// GET /cards/occupations/ — Bitnob's valid occupation codes.
+  Future<List<({String code, String name})>> getOccupations() async {
+    final data = await _client.get('/cards/occupations/', auth: true);
+    final list = data['results'] as List? ?? const [];
+    return [
+      for (final e in list)
+        (code: (e as Map)['code'] as String, name: e['name'] as String),
+    ];
+  }
+
+  /// POST /cards/details/ — PIN-gated full card number, CVV and expiry.
+  /// Sensitive: hold in memory only, never persist or log.
+  Future<CardSecureDetails> getCardDetails({required String pin}) async {
+    final data = await _client.post('/cards/details/', body: {'pin': pin}, auth: true);
+    return CardSecureDetails(
+      cardNumber: data['card_number'] as String? ?? '',
+      cvv: data['cvv'] as String? ?? '',
+      expiryMonth: data['expiry_month'] as String? ?? '',
+      expiryYear: data['expiry_year'] as String? ?? '',
+      name: data['name'] as String? ?? '',
+    );
   }
 
   /// GET /cards/status/ — null if no card has been requested yet.

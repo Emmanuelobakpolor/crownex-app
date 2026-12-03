@@ -5,6 +5,7 @@ import '../../services/user_session.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/auth_widgets.dart';
 import 'card_creation_screens.dart';
+import 'card_profile_screen.dart';
 import 'verification_screens.dart';
 import 'virtual_card_controller.dart';
 import 'virtual_card_widgets.dart';
@@ -431,7 +432,7 @@ class _ApprovedView extends StatelessWidget {
                   context.read<UserSession>().user?.hasTransactionPin ?? false;
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => CardPinScreen(
+                  builder: (_) => CardProfileScreen(
                     controller: controller,
                     hasExistingPin: hasPin,
                   ),

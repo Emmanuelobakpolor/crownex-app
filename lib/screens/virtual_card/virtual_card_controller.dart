@@ -39,6 +39,10 @@ class VirtualCardController extends ChangeNotifier {
   String? selfiePath;
   String? addressText;
 
+  /// Card-KYC answers (employment_status, occupation, account_purpose,
+  /// annual_salary, expected_monthly_volume) collected before the PIN step.
+  Map<String, String>? kycProfile;
+
   bool get cardCreated => card != null;
 
   VirtualCardPhase get phase {
@@ -109,7 +113,11 @@ class VirtualCardController extends ChangeNotifier {
   /// surface; on success the card is created pending, poll
   /// [syncCardFromBackend] for the final provisioned state.
   Future<void> requestCard({required String pin}) async {
-    card = await CardService.instance.requestCard(pin: pin, address: addressText ?? '');
+    card = await CardService.instance.requestCard(
+      pin: pin,
+      address: addressText ?? '',
+      kycProfile: kycProfile ?? const {},
+    );
     notifyListeners();
   }
 
